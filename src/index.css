@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Marquee styles */
+.marquee-wrapper {
+  background: white;
+  position: relative;
+}
+
+.marquee-track {
+  width: max-content;
+  animation: marquee-left linear infinite 18s;
+  padding-left: 100vw;
+}
+
+.marquee-item {
+  color: #ff5a00;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  width: 8px;
+  height: 8px;
+  background: #ffd1b3;
+  display: inline-block;
+  border-radius: 9999px;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Carousel slide animations */
+.carousel-anim {
+  animation-duration: 550ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+.slide-from-right {
+  animation-name: carousel-from-right;
+}
+
+.slide-from-left {
+  animation-name: carousel-from-left;
+}
+
+@keyframes carousel-from-right {
+  0% {
+    transform: translateX(20px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes carousel-from-left {
+  0% {
+    transform: translateX(-20px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Vertical marquee for center strip */
+.v-marquee-track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: marquee-vertical 8s linear infinite;
+  align-items: center;
+}
+
+.v-marquee-item {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding-block: 8px;
+}
+
+@keyframes marquee-vertical {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
